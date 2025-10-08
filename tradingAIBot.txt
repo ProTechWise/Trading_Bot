@@ -1,0 +1,314 @@
+?? FINAL AI CODE EDITOR PROMPT — OptiTrade AI (Pocket Option Binary Signal Web App)
+?? STEP 1 — PROJECT DESCRIPTION
+
+You are to create a complete AI-powered Pocket Option binary signal web app called OptiTrade AI.
+The platform will generate binary trading signals (CALL/PUT) for Pocket Option OTC, Forex, Crypto, and Stocks using real-time market data from TwelveData and Finnhub, combined with Gemini AI-based analysis and user-selected trading strategies.
+
+It will include:
+
+A web-based dashboard
+
+Real-time signal updates
+
+Strategy customization (RSI, MA, Stochastic, etc.)
+
+Telegram bot integration for signal delivery
+
+User authentication and settings management
+
+Admin dashboard for performance and signal accuracy tracking
+
+?? STEP 2 — TECH STACK
+
+Frontend: React (Vite or Next.js 14) + TailwindCSS
+
+Backend: Node.js (Express)
+
+Database: MongoDB (Atlas preferred)
+
+AI Engine: Google Gemini API
+
+Market Data Providers:
+
+?? TwelveData (for Crypto, Forex, Stocks)
+
+?? Finnhub.io (for Forex, Indices, Stocks)
+
+Realtime Communication: Socket.io
+
+Notifications: Telegram Bot API
+
+Authentication: JWT
+
+Deployment: Render / Railway / Vercel
+
+?? STEP 3 — CORE FUNCTIONALITIES
+
+User Authentication
+
+Login, Signup, Logout (JWT-based)
+
+Password reset via email
+
+User roles: Trader / Admin
+
+Market & Pair Selection
+
+Dropdown to select market type:
+
+Pocket Option OTC
+
+Forex (via Finnhub)
+
+Crypto (via TwelveData)
+
+Stocks (via TwelveData)
+
+User selects trading pair (e.g., EUR/USD, BTC/USD, AAPL)
+
+User selects timeframe (1m, 2m, 5m, 15m)
+
+Live Market Data
+
+TwelveData provides real-time market quotes and candles for Crypto/Stocks/Forex
+
+Finnhub provides candle data and news sentiment for Forex/Stocks
+
+Data is fetched continuously through REST or WebSocket and cached in-memory
+
+Optionally, a synthetic “OTC” data generator can simulate weekend trading
+
+Signal Analysis
+
+Gemini AI receives:
+
+Real-time candle data (from TwelveData/Finnhub)
+
+User strategy parameters (RSI, MA, etc.)
+
+Gemini analyzes recent movement and predicts next candle direction
+
+Returns JSON like:
+
+{
+  "signal": "CALL",
+  "confidence": 91,
+  "reason": "Bullish RSI crossover with EMA support",
+  "expiry": "1m"
+}
+
+
+Combine Gemini result with selected indicators
+
+Display final signal to user
+
+Signal Display
+
+Display live signal card:
+
+Pair name
+
+CALL/PUT direction
+
+Confidence %
+
+Expiration countdown (progress bar)
+
+Gemini reasoning text
+
+Color-coded UI:
+
+Green = CALL
+
+Red = PUT
+
+Gray = Waiting
+
+User Strategy Customization
+
+Users can add their own technical strategies under “Settings”:
+
+RSI (customizable period)
+
+Stochastic (customizable K/D values)
+
+Moving Averages (SMA, EMA)
+
+Bollinger Bands, MACD
+
+They can toggle ON/OFF which indicators the AI should use
+
+Gemini combines indicator outputs + AI insights for more precise signals
+
+Backtesting & History
+
+Every signal generated is stored in MongoDB with:
+
+Result
+
+Accuracy
+
+User strategy used
+
+Graphical performance display:
+
+Win rate
+
+Accuracy trend over time
+
+Best-performing pairs
+
+Telegram Integration
+
+Users connect Telegram by inputting:
+
+Telegram Bot Token
+
+Chat ID
+
+New signals automatically sent to Telegram:
+
+?? Pocket Option Binary Signal
+Pair: EUR/USD OTC
+Action: CALL
+Confidence: 93%
+Expiration: 1 minute
+
+
+User can toggle Telegram notifications ON/OFF
+
+Admin Dashboard
+
+View all users, total signals, accuracy
+
+View top performing strategies
+
+System health (API calls, Gemini performance)
+
+Broadcast or push signals to all connected Telegram users
+
+User Settings
+
+Input fields:
+
+Gemini API Key
+
+TwelveData API Key
+
+Finnhub API Key
+
+Telegram Bot Token
+
+Chat ID
+
+Save preferred market and timeframe
+
+Toggle “Auto Analyze” and “Telegram Alerts”
+
+Dark/Light theme
+
+?? STEP 4 — DATABASE DESIGN (MongoDB)
+
+users: { email, password, telegramBotId, chatId, geminiKey, twelveKey, finnhubKey, strategies, defaultMarket, timeframe }
+
+signals: { pair, direction, confidence, expiry, reason, userId, timestamp, result }
+
+strategies: { userId, name, indicatorsUsed, params, accuracy }
+
+adminStats: { totalUsers, totalSignals, winRate, topStrategies }
+
+?? STEP 5 — BACKEND FUNCTIONAL FLOW
+
+Fetch market data from TwelveData or Finnhub
+
+Pass candles to Gemini for prediction
+
+Merge Gemini output with indicator logic
+
+Emit result to frontend (Socket.io)
+
+Save signal in MongoDB
+
+Send to Telegram if connected
+
+?? STEP 6 — FRONTEND PAGES
+
+Dashboard: Overview of current market, signal stream, quick analyze button
+
+Analyzer: Select market + pair + timeframe ? get live signal
+
+Backtesting: Charts of historical signals and results
+
+Settings: API keys, Telegram integration, custom strategy builder
+
+Admin: Stats, broadcast panel, performance metrics
+
+?? STEP 7 — AI INTERACTION FLOW
+
+Gemini analyzes 50 recent candles from TwelveData/Finnhub
+
+Gemini predicts next move direction and reason
+
+Apply user-selected indicator checks
+
+Final output = hybrid decision (AI + Strategy)
+
+Display and log results
+
+?? STEP 8 — README FILE CONTENT
+
+The AI should generate a README.md explaining:
+
+Project overview and features
+
+Folder structure (frontend, backend)
+
+API setup instructions
+
+Environment variables needed:
+
+MONGO_URI=
+GEMINI_API_KEY=
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+TWELVEDATA_API_KEY=
+FINNHUB_API_KEY=
+
+
+How to:
+
+Install dependencies (npm install)
+
+Run backend (npm run server)
+
+Run frontend (npm run dev)
+
+Test signal generation
+
+Link Telegram bot
+
+Notes for deploying to Render or Railway
+
+How to build APK using Capacitor (optional mobile PWA export)
+
+?? STEP 9 — DEPLOYMENT CONFIG
+
+.env.example should be created automatically
+
+Include default sample keys for testing (e.g., demo TwelveData key)
+
+Bundle everything in /PocketSignalAI folder
+
+Export as downloadable .zip for VS Code setup
+
+?? STEP 10 — FINAL POLISH
+
+Real-time progress bar for signal expiry
+
+Toast notifications on signal updates
+
+Chart.js graphs for accuracy visualization
+
+Responsive UI with dark/light mode
+
+Include About page explaining binary signals & disclaimer
